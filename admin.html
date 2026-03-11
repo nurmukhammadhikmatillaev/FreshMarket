@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - Свежий Рынок</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/admin.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <!-- Модальное окно входа (ВСЕГДА ПОКАЗАНО ПРИ ЗАГРУЗКЕ) -->
+    <div class="login-modal" id="login-modal">
+        <div class="login-content">
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2>Вход в админ панель</h2>
+            </div>
+            
+            <div id="login-message" class="login-message"></div>
+            <div id="timer-message" class="timer-text"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Логин</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="login-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Админ-панель (скрыта до входа) -->
+    <div class="admin-container" id="admin-container">
+        <div class="container">
+            <div class="admin-header">
+                <h1><i class="fas fa-crown"></i> Панель администратора</h1>
+                <div class="header-buttons">
+                    <a href="https://market-fresh.netlify.app"><i class="fas fa-home"></i> На сайт</a>
+                    <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" data-tab="dashboard"><i class="fas fa-chart-line"></i> Дашборд</button>
+                <button class="admin-tab-btn" data-tab="products"><i class="fas fa-box"></i> Товары</button>
+                <button class="admin-tab-btn" data-tab="categories"><i class="fas fa-tags"></i> Категории</button>
+                <button class="admin-tab-btn" data-tab="orders"><i class="fas fa-shopping-cart"></i> Заказы</button>
+                <button class="admin-tab-btn" data-tab="messages"><i class="fas fa-envelope"></i> Сообщения</button>
+                <button class="admin-tab-btn" data-tab="settings"><i class="fas fa-cog"></i> Настройки</button>
+            </div>
+
+            <div class="admin-tab-content">
+                <!-- Dashboard Tab -->
+                <div class="admin-tab-pane active" id="dashboard-tab">
+                    <div class="admin-stats">
+                        <div class="stat-card"><i class="fas fa-box"></i><div class="stat-info"><h4>Всего товаров</h4><p id="stat-total-products">24</p></div></div>
+                        <div class="stat-card"><i class="fas fa-tags"></i><div class="stat-info"><h4>Категорий</h4><p id="stat-total-categories">8</p></div></div>
+                        <div class="stat-card"><i class="fas fa-shopping-cart"></i><div class="stat-info"><h4>Заказов</h4><p id="stat-total-orders">0</p></div></div>
+                        <div class="stat-card"><i class="fas fa-envelope"></i><div class="stat-info"><h4>Сообщений</h4><p id="stat-total-messages">0</p></div></div>
+                    </div>
+                    <h2>Последние заказы</h2>
+                    <table class="admin-table" id="dashboard-orders-table">
+                        <thead>
+                            <tr>
+                                <th>№ заказа</th>
+                                <th>Клиент</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-orders-body">
+                            <tr><td colspan="5" style="text-align: center;">Нет заказов</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="admin-tab-pane" id="products-tab">
+                    <button class="admin-btn admin-btn-add" id="add-product-btn"><i class="fas fa-plus"></i> Добавить товар</button>
+                    <div id="product-form-container" style="display: none;"></div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Фото</th>
+                                <th>Название</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Ед.</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Categories Tab -->
+                <div class="admin-tab-pane" id="categories-tab">
+                    <button class="admin-btn admin-btn-add" id="add-category-btn"><i class="fas fa-plus"></i> Добавить категорию</button>
+                    <div id="category-form-container" style="display: none;"></div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Ключ</th>
+                                <th>Товаров</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-table-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="admin-tab-pane" id="orders-tab">
+                    <div style="margin-bottom: 20px;">
+                        <select id="order-status-filter" style="padding: 8px; border-radius: 5px;">
+                            <option value="all">Все статусы</option>
+                            <option value="new">Новые</option>
+                            <option value="accepted">Принятые</option>
+                            <option value="completed">Выполненные</option>
+                            <option value="rejected">Отклоненные</option>
+                        </select>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>№ заказа</th>
+                                <th>Клиент</th>
+                                <th>Телефон</th>
+                                <th>Товары</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-full-table-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Messages Tab -->
+                <div class="admin-tab-pane" id="messages-tab">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Телефон</th>
+                                <th>Сообщение</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-table-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="admin-tab-pane" id="settings-tab">
+                    <div class="admin-form">
+                        <h2>Настройки сайта</h2>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label for="site-name">Название магазина</label>
+                                <input type="text" class="form-control" id="site-name" value="Свежий Рынок">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-phone">Телефон</label>
+                                <input type="text" class="form-control" id="site-phone" value="+998 93 621 67 17">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-email">Email</label>
+                                <input type="email" class="form-control" id="site-email" value="info@freshmarket.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-address">Адрес</label>
+                                <input type="text" class="form-control" id="site-address" value="Ташкент, улица еда 15">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-hours">Режим работы</label>
+                                <input type="text" class="form-control" id="site-hours" value="Пн-Вс: 8:00-22:00">
+                            </div>
+                            <button type="submit" class="btn-primary">Сохранить навсегда</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============== НАСТРОЙКИ ==============
+        const ADMIN_LOGIN = 'market1';
+        const ADMIN_PASSWORD = 'fruit2';
+        const TELEGRAM_BOT_TOKEN = '8596428746:AAF5eM1d9NyitdkX3Zt6ttKhVYieddflXis';
+        const TELEGRAM_CHAT_ID = '5721332384';
+
+        // ============== ЗАЩИТА ОТ БРУТФОРСА ==============
+        let failedAttempts = 0;
+        let blockUntil = 0;
+        let blockLevel = 0;
+
+        // Элементы
+        const loginModal = document.getElementById('login-modal');
+        const adminContainer = document.getElementById('admin-container');
+        const loginForm = document.getElementById('loginForm');
+        const loginMessage = document.getElementById('login-message');
+        const timerMessage = document.getElementById('timer-message');
+        const loginBtn = document.getElementById('login-submit-btn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // ============== ФУНКЦИИ БЛОКИРОВКИ ==============
+        function checkBlock() {
+            const now = Date.now();
+            if (now < blockUntil) {
+                const waitSeconds = Math.ceil((blockUntil - now) / 1000);
+                loginMessage.className = 'login-message warning';
+                loginMessage.innerHTML = `<i class="fas fa-clock"></i> Слишком много попыток. Подождите ${waitSeconds} секунд.`;
+                
+                // Блокируем поля ввода
+                usernameInput.disabled = true;
+                passwordInput.disabled = true;
+                loginBtn.disabled = true;
+                
+                // Запускаем таймер разблокировки
+                setTimeout(() => {
+                    usernameInput.disabled = false;
+                    passwordInput.disabled = false;
+                    loginBtn.disabled = false;
+                    loginMessage.style.display = 'none';
+                    
+                    // Сбрасываем счетчик после успешной разблокировки
+                    if (blockLevel < 3) {
+                        failedAttempts = 0;
+                    }
+                }, blockUntil - now);
+                
+                return true;
+            }
+            return false;
+        }
+
+        function handleFailedAttempt() {
+            failedAttempts++;
+            
+            if (failedAttempts === 3) {
+                blockLevel = 1;
+                blockUntil = Date.now() + 10000; // 10 секунд
+                loginMessage.className = 'login-message warning';
+                loginMessage.innerHTML = '<i class="fas fa-clock"></i> 3 неверные попытки. Подождите 10 секунд.';
+            } 
+            else if (failedAttempts === 6) {
+                blockLevel = 2;
+                blockUntil = Date.now() + 15000; // 15 секунд
+                loginMessage.className = 'login-message warning';
+                loginMessage.innerHTML = '<i class="fas fa-clock"></i> 6 неверных попыток. Подождите 15 секунд.';
+            }
+            else if (failedAttempts >= 9) {
+                blockLevel = 3;
+                blockUntil = Date.now() + 600000; // 10 минут
+                loginMessage.className = 'login-message warning';
+                loginMessage.innerHTML = '<i class="fas fa-clock"></i> Слишком много попыток. Подождите 10 минут.';
+            }
+            
+            if (failedAttempts >= 3) {
+                checkBlock();
+            }
+        }
+
+        // ============== ОБРАБОТЧИК ВХОДА ==============
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Проверяем блокировку
+            if (checkBlock()) return;
+            
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            if (username === ADMIN_LOGIN && password === ADMIN_PASSWORD) {
+                // Успешный вход
+                failedAttempts = 0;
+                blockLevel = 0;
+                blockUntil = 0;
+                
+                loginModal.style.display = 'none';
+                adminContainer.classList.add('visible');
+                
+                // Обновляем данные
+                updateAdminDashboard();
+                updateAdminProducts();
+                updateAdminCategories();
+                updateAdminOrders();
+                updateAdminMessages();
+                
+                // Показываем сообщение об успехе
+                loginMessage.className = 'login-message success';
+                loginMessage.innerHTML = '<i class="fas fa-check-circle"></i> Успешный вход!';
+                setTimeout(() => {
+                    loginMessage.style.display = 'none';
+                }, 2000);
+            } else {
+                // Неудачная попытка
+                handleFailedAttempt();
+                
+                loginMessage.className = 'login-message error';
+                loginMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> Неверный логин или пароль';
+            }
+        });
+
+        // ============== ВЫХОД ==============
+        logoutBtn.addEventListener('click', () => {
+            adminContainer.classList.remove('visible');
+            loginModal.style.display = 'flex';
+            
+            // Сбрасываем поля
+            usernameInput.value = '';
+            passwordInput.value = '';
+            usernameInput.disabled = false;
+            passwordInput.disabled = false;
+            loginBtn.disabled = false;
+        });
+
+        // ============== ДАННЫЕ ==============
+        let products = [
+            { id: 1, name: {ru: "Яблоки Голден"}, price: 12000, category: "fruits", unit: "kg", image: "https://cooking-img.nv.ua/cooking/ingredient/602/u6SyEbJPtA.webp?q=85&w=778" },
+            { id: 2, name: {ru: "Помидоры Черри"}, price: 20000, category: "fruits", unit: "kg", image: "https://images.immediate.co.uk/production/volatile/sites/10/2018/02/138d469d-4399-4a4d-b3f5-a6d40d1139d1-122e378.jpg" },
+            { id: 3, name: {ru: "Бананы"}, price: 9000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: {ru: "Картофель"}, price: 5000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: {ru: "Апельсины"}, price: 15000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1547514701-42782101795e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: {ru: "Куриное филе"}, price: 35000, category: "meat", unit: "kg", image: "https://familystylefood.com/wp-content/uploads/2023/02/Baked-Lemon-Chicken-Breasts.jpg" },
+            { id: 7, name: {ru: "Говядина вырезка"}, price: 65000, category: "meat", unit: "kg", image: "https://images.gastronom.ru/3Wy9rWQ0YCJBK8iNrVoHBitWJvnkQLkJkFm-RDcwItk/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2YyZWRkY2IzLWNlZjMtNDA0Ny1iZWFmLTVjNWYzNTY0ZDkyMi5qcGc.webp" },
+            { id: 8, name: {ru: "Говяжья корейка"}, price: 48000, category: "meat", unit: "kg", image: "https://нашаглубинка.рф/upload/resize_cache/iblock/0ea/500_0_2e32f7e24f2e32129edd99b1238082376/0eadf76658ec5c3e403ba91570421b15.jpg" },
+            { id: 9, name: {ru: "Индейка грудка"}, price: 52000, category: "meat", unit: "kg", image: "https://www.indilight.ru/upload/resize_cache/iblock/853/568_679_2/8530bcde79f579aa349e2c34a28baa40.jpg" },
+            { id: 10, name: {ru: "Молоко 3.2%"}, price: 8500, category: "dairy", unit: "kg", image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 11, name: {ru: "Сыр Гауда"}, price: 45000, category: "dairy", unit: "kg", image: "https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 12, name: {ru: "Сметана 20%"}, price: 12000, category: "dairy", unit: "kg", image: "https://www.zakvaski.com/img/articles/smetana/smetana-kak-delat-polza-1.jpg" },
+            { id: 13, name: {ru: "Лосось свежий"}, price: 90000, category: "fish", unit: "kg", image: "https://diabetoved.ru/upload/resize_cache/iblock/342/940_387_1/3422cbce45d688c644e0cbdd12ac4003.jpg" },
+            { id: 14, name: {ru: "Креветки"}, price: 120000, category: "fish", unit: "kg", image: "https://avatars.mds.yandex.net/get-vertis-journal/4080458/da307ff5-deaa-4c03-9211-806c9b2a7aba.jpg/1600x1600" },
+            { id: 15, name: {ru: "Хлеб белый"}, price: 6000, category: "bakery", unit: "pc", image: "https://sedelice.ru/uploads/blog/136/original.jpg?_=8305959" },
+            { id: 16, name: {ru: "Булочки с маком"}, price: 4000, category: "bakery", unit: "pc", image: "https://img.iamcook.ru/2020/upl/recipes/cat/u-10e533e1e5972b49bd46a4762347f476.jpg" },
+            { id: 17, name: {ru: "Зубная паста"}, price: 20000, category: "hygiene", unit: "pc", image: "https://davids-usa.com/cdn/shop/files/applying-davids-sensitive-toothpaste-to-bamboo-toothbrush.webp?v=1756897174&width=980" },
+            { id: 18, name: {ru: "Шампунь"}, price: 35000, category: "hygiene", unit: "pc", image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 19, name: {ru: "Мыло"}, price: 8000, category: "hygiene", unit: "pc", image: "https://article.images.consumerreports.org/image/upload/t_article_tout/v1754507326/prod/content/dam/CRO-Images-2025/Rapid%20Response/CR-RR-InlineHero-Bar-Soaps-0825" },
+            { id: 20, name: {ru: "Сок яблочный"}, price: 15000, category: "drinks", unit: "pc", image: "https://cookingchew.com/wp-content/uploads/2023/03/Recipes-Using-Apple-Juice-CO2926-FE-min.jpg" },
+            { id: 21, name: {ru: "Минеральная вода"}, price: 7000, category: "drinks", unit: "pc", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8gPTxpkBn-05ja0K6cFQ8n-z1cUqN18asA&s" },
+            { id: 22, name: {ru: "Шоколад"}, price: 18000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 23, name: {ru: "Печенье"}, price: 12000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+            { id: 24, name: {ru: "Чипсы"}, price: 9000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        let categories = [
+            { id: 1, name: {ru: "Фрукты и овощи"}, key: "fruits" },
+            { id: 2, name: {ru: "Мясо и птица"}, key: "meat" },
+            { id: 3, name: {ru: "Молочные продукты"}, key: "dairy" },
+            { id: 4, name: {ru: "Рыба"}, key: "fish" },
+            { id: 5, name: {ru: "Хлеб"}, key: "bakery" },
+            { id: 6, name: {ru: "Гигиена"}, key: "hygiene" },
+            { id: 7, name: {ru: "Напитки"}, key: "drinks" },
+            { id: 8, name: {ru: "Снеки"}, key: "snacks" }
+        ];
+
+        let orders = [];
+        let contactMessages = [];
+        const currencySymbol = 'сум';
+
+        // ============== ФУНКЦИИ ==============
+        function formatPrice(price) {
+            return price.toLocaleString() + ' ' + currencySymbol;
+        }
+
+        function loadSettings() {
+            return {
+                siteName: localStorage.getItem('siteName') || 'Свежий Рынок',
+                sitePhone: localStorage.getItem('sitePhone') || '+998 93 621 67 17',
+                siteEmail: localStorage.getItem('siteEmail') || 'info@freshmarket.com',
+                siteAddress: localStorage.getItem('siteAddress') || 'Ташкент, улица еда 15',
+                siteHours: localStorage.getItem('siteHours') || 'Пн-Вс: 8:00-22:00'
+            };
+        }
+
+        function updateAdminDashboard() {
+            document.getElementById('stat-total-products').textContent = products.length;
+            document.getElementById('stat-total-categories').textContent = categories.length;
+            document.getElementById('stat-total-orders').textContent = orders.length;
+            document.getElementById('stat-total-messages').textContent = contactMessages.length;
+        }
+
+        function updateAdminProducts() {
+            const tbody = document.getElementById('products-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            products.forEach(p => {
+                const row = tbody.insertRow();
+                row.innerHTML = `<td>${p.id}</td>
+                    <td><img src="${p.image}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px;"></td>
+                    <td>${p.name.ru}</td>
+                    <td>${p.category}</td>
+                    <td>${formatPrice(p.price)}</td>
+                    <td>${p.unit === 'kg' ? 'кг' : 'шт'}</td>
+                    <td class="admin-actions">
+                        <button class="admin-btn admin-btn-edit" onclick="editProduct(${p.id})"><i class="fas fa-edit"></i></button>
+                        <button class="admin-btn admin-btn-delete" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+                    </td>`;
+            });
+        }
+
+        function updateAdminCategories() {
+            const tbody = document.getElementById('categories-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            categories.forEach(c => {
+                const row = tbody.insertRow();
+                row.innerHTML = `<td>${c.id}</td><td>${c.name.ru}</td><td>${c.key}</td>
+                    <td>${products.filter(p => p.category === c.key).length}</td>
+                    <td class="admin-actions">
+                        <button class="admin-btn admin-btn-edit" onclick="editCategory(${c.id})"><i class="fas fa-edit"></i></button>
+                        <button class="admin-btn admin-btn-delete" onclick="deleteCategory(${c.id})"><i class="fas fa-trash"></i></button>
+                    </td>`;
+            });
+        }
+
+        function updateAdminOrders() {
+            const tbody = document.getElementById('orders-full-table-body');
+            const filter = document.getElementById('order-status-filter')?.value || 'all';
+            
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Нет заказов</td></tr>';
+                return;
+            }
+            
+            const filteredOrders = filter === 'all' ? orders : orders.filter(o => o.status === filter);
+            
+            filteredOrders.forEach(order => {
+                const row = tbody.insertRow();
+                const itemsList = order.items.map(i => {
+                    if (i.unit === 'kg') {
+                        return `${i.name.ru} (${i.quantity}×${i.weight.toFixed(3)}кг)`;
+                    } else {
+                        return `${i.name.ru} (${i.quantity}шт)`;
+                    }
+                }).join(', ');
+                
+                const statusClass = order.status === 'new' ? 'status-new' : 
+                                   order.status === 'accepted' ? 'status-accepted' : 
+                                   order.status === 'completed' ? 'status-completed' : 'status-rejected';
+                
+                const statusText = order.status === 'new' ? 'Новый' :
+                                  order.status === 'accepted' ? 'Принят' :
+                                  order.status === 'completed' ? 'Выполнен' : 'Отклонен';
+                
+                row.innerHTML = `
+                    <td>${order.orderNumber}</td>
+                    <td>${order.customer.name}</td>
+                    <td>${order.customer.phone}</td>
+                    <td>${itemsList.substring(0, 30)}...</td>
+                    <td>${formatPrice(order.total)}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>${order.date}</td>
+                `;
+            });
+            
+            const dashboardBody = document.getElementById('dashboard-orders-body');
+            if (dashboardBody) {
+                dashboardBody.innerHTML = '';
+                const recentOrders = orders.slice(-5).reverse();
+                if (recentOrders.length === 0) {
+                    dashboardBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Нет заказов</td></tr>';
+                } else {
+                    recentOrders.forEach(order => {
+                        const row = dashboardBody.insertRow();
+                        const statusClass = order.status === 'new' ? 'status-new' : 
+                                           order.status === 'accepted' ? 'status-accepted' : 
+                                           order.status === 'completed' ? 'status-completed' : 'status-rejected';
+                        
+                        const statusText = order.status === 'new' ? 'Новый' :
+                                          order.status === 'accepted' ? 'Принят' :
+                                          order.status === 'completed' ? 'Выполнен' : 'Отклонен';
+                        
+                        row.innerHTML = `
+                            <td>${order.orderNumber}</td>
+                            <td>${order.customer.name}</td>
+                            <td>${formatPrice(order.total)}</td>
+                            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                            <td>${order.date}</td>
+                        `;
+                    });
+                }
+            }
+        }
+
+        function updateAdminMessages() {
+            const tbody = document.getElementById('messages-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (contactMessages.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Нет сообщений</td></tr>';
+                return;
+            }
+            contactMessages.forEach(msg => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${msg.id}</td>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.phone || '-'}</td>
+                    <td>${msg.message.substring(0, 30)}...</td>
+                    <td>${msg.date}</td>
+                `;
+            });
+        }
+
+        // Глобальные функции для кнопок
+        window.editProduct = function(id) {
+            alert('Редактирование товара ' + id);
+        };
+
+        window.deleteProduct = function(id) {
+            if (confirm('Удалить товар?')) {
+                products = products.filter(p => p.id !== id);
+                updateAdminProducts();
+                updateAdminDashboard();
+            }
+        };
+
+        window.editCategory = function(id) {
+            alert('Редактирование категории ' + id);
+        };
+
+        window.deleteCategory = function(id) {
+            if (confirm('Удалить категорию?')) {
+                categories = categories.filter(c => c.id !== id);
+                updateAdminCategories();
+                updateAdminDashboard();
+            }
+        };
+
+        // ============== ИНИЦИАЛИЗАЦИЯ ==============
+        document.addEventListener('DOMContentLoaded', () => {
+            const settings = loadSettings();
+            
+            document.getElementById('site-name').value = settings.siteName;
+            document.getElementById('site-phone').value = settings.sitePhone;
+            document.getElementById('site-email').value = settings.siteEmail;
+            document.getElementById('site-address').value = settings.siteAddress;
+            document.getElementById('site-hours').value = settings.siteHours;
+
+            // Табы админки
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
+                    document.getElementById(this.dataset.tab + '-tab').classList.add('active');
+                });
+            });
+
+            // Фильтр заказов
+            document.getElementById('order-status-filter')?.addEventListener('change', function() {
+                updateAdminOrders();
+            });
+
+            // Сохранение настроек
+            document.getElementById('settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const settings = {
+                    siteName: document.getElementById('site-name').value,
+                    sitePhone: document.getElementById('site-phone').value,
+                    siteEmail: document.getElementById('site-email').value,
+                    siteAddress: document.getElementById('site-address').value,
+                    siteHours: document.getElementById('site-hours').value
+                };
+                
+                localStorage.setItem('siteName', settings.siteName);
+                localStorage.setItem('sitePhone', settings.sitePhone);
+                localStorage.setItem('siteEmail', settings.siteEmail);
+                localStorage.setItem('siteAddress', settings.siteAddress);
+                localStorage.setItem('siteHours', settings.siteHours);
+                
+                alert('Настройки сохранены навсегда!');
+            });
+
+            // Кнопки добавления
+            document.getElementById('add-product-btn').addEventListener('click', () => {
+                alert('Функция добавления товара');
+            });
+
+            document.getElementById('add-category-btn').addEventListener('click', () => {
+                alert('Функция добавления категории');
+            });
+        });
+    </script>
+</body>
+</html>

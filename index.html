@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Свежий Рынок - Продуктовый магазин</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/style.css">
+    <style>
+
+       
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <div><i class="fas fa-phone"></i> <span class="phone-number" id="header-phone">+998 93 621 67 17</span></div>
+                    <div><i class="fas fa-clock"></i> <span class="working-hours" id="header-hours">Пн-Вс: 8:00-22:00</span></div>
+                    <div><i class="fas fa-map-marker-alt"></i> <span class="address" id="header-address">Ташкент, улица еда 15</span></div>
+                </div>
+                <div class="header-top-right">
+                    <div class="language-switcher">
+                        <button class="language-btn" id="language-btn">
+                            <i class="fas fa-globe"></i>
+                            <span class="current-language">Русский</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown" id="language-dropdown">
+                            <a href="#" class="language-option active" data-lang="ru">🇷🇺 Русский</a>
+                            <a href="#" class="language-option" data-lang="uz">🇺🇿 O'zbekcha</a>
+                            <a href="#" class="language-option" data-lang="en">🇺🇸 English</a>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-shopping-basket"></i>
+                        <h1><span class="store-name" id="store-name">СВЕЖИЙ</span> <span class="store-subname">РЫНОК</span></h1>
+                    </div>
+                    
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <nav class="desktop-nav">
+                        <ul>
+                            <li><a href="#home" class="active" data-key="nav.home">Главная</a></li>
+                            <li><a href="#products" data-key="nav.products">Продукты</a></li>
+                            <li><a href="#categories" data-key="nav.categories">Категории</a></li>
+                            <li><a href="#about" data-key="nav.about">О нас</a></li>
+                            <li><a href="#contact" data-key="nav.contacts">Контакты</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="cart-count">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+        <div class="mobile-nav" id="mobile-nav">
+            <div class="mobile-nav-header">
+                <h3>Меню</h3>
+                <button class="close-menu" id="close-menu">&times;</button>
+            </div>
+            <ul>
+                <li><a href="#home" class="active" data-key="nav.home">Главная</a></li>
+                <li><a href="#products" data-key="nav.products">Продукты</a></li>
+                <li><a href="#categories" data-key="nav.categories">Категории</a></li>
+                <li><a href="#about" data-key="nav.about">О нас</a></li>
+                <li><a href="#contact" data-key="nav.contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2 data-key="hero.title">Свежие продукты с доставкой на дом</h2>
+            <p data-key="hero.description">Мы предлагаем широкий ассортимент свежих овощей, фруктов, мяса, молочных продуктов и других товаров ежедневного спроса по доступным ценам.</p>
+            <a href="#products" class="btn" data-key="hero.button">Перейти к покупкам</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 data-key="features.freshness.title">Свежесть гарантирована</h3>
+                    <p data-key="features.freshness.description">Все продукты проходят строгий контроль качества</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3 data-key="features.delivery.title">Быстрая доставка</h3>
+                    <p data-key="features.delivery.description">Доставляем заказы в течение 2-х часов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-percent"></i></div>
+                    <h3 data-key="features.prices.title">Выгодные цены</h3>
+                    <p data-key="features.prices.description">Регулярные акции и скидки для постоянных клиентов</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-award"></i></div>
+                    <h3 data-key="features.quality.title">Качество</h3>
+                    <p data-key="features.quality.description">Работаем только с проверенными поставщиками</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title" data-key="categories.title">Категории товаров</h2>
+            <div class="categories" id="categories-container"></div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title" data-key="products.title">Наши продукты</h2>
+            <div class="tabs" id="product-tabs">
+                <button class="tab-btn active" data-category="all">Все товары</button>
+                <button class="tab-btn" data-category="fruits">Фрукты и овощи</button>
+                <button class="tab-btn" data-category="meat">Мясо и птица</button>
+                <button class="tab-btn" data-category="dairy">Молочные продукты</button>
+                <button class="tab-btn" data-category="fish">Рыба</button>
+                <button class="tab-btn" data-category="bakery">Хлеб</button>
+                <button class="tab-btn" data-category="hygiene">Гигиена</button>
+                <button class="tab-btn" data-category="drinks">Напитки</button>
+                <button class="tab-btn" data-category="snacks">Снеки</button>
+            </div>
+            <div class="products" id="products-container"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-key="about.title">О нашем магазине</h2>
+                    <p data-key="about.text1">«Свежий Рынок» — это не просто магазин, это целая философия здорового питания и качества. Мы работаем с 2015 года и за это время стали любимым местом для покупок тысяч семей.</p>
+                    <p data-key="about.text2">Наши принципы: только свежие продукты, никакой химии и ГМО. Мы лично отбираем поставщиков и каждое утро проверяем качество товаров, которые попадают на прилавки.</p>
+                    <p data-key="about.text3">В нашем ассортименте более 1000 наименований: от фермерских овощей до экзотических фруктов, от мраморной говядины до свежей рыбы, от домашней молочки до натуральной косметики.</p>
+                    <p data-key="about.text4">Мы гордимся своей службой доставки — курьеры привезут заказ за 60 минут в специальных термосумках, чтобы продукты оставались свежими. А для постоянных клиентов у нас действует накопительная система скидок до 15%.</p>
+                    <p data-key="about.text5">«Свежий Рынок» — это больше чем магазин. Это сообщество людей, которые ценят качество, заботятся о здоровье и любят вкусно поесть. Присоединяйтесь к нам!</p>
+                    <a href="#contact" class="btn" data-key="about.button">Связаться с нами</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.gastronom.ru/AvVY6MDmg1cjmd7_fQ1pE7PCleMGH762oObcHQYyrk4/pr:article-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2JmNzdhNTllLTAyZmMtNDI5ZC1hMDA1LTM5N2VhOTZiNzYyOC5qcGc.webp" alt="Интерьер магазина">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-key="contact.title">Связаться с нами</h2>
+            <div class="contact-content">
+                <div class="contact-info-box">
+                    <h3 data-key="contact.subtitle">Наши контакты</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p><span class="contact-address" id="contact-address">Ташкент, улица еда 15</span></p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <p><span class="contact-phone" id="contact-phone">+998 93 621 67 17</span></p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <p><span class="contact-email" id="contact-email">info@freshmarket.com</span></p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <p><span class="contact-hours" id="contact-hours">Пн-Вс: 8:00-22:00</span></p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 data-key="contact.form.title">Отправить сообщение</h3>
+                    <div id="contact-message" style="display: none;"></div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-key="contact.form.name">Ваше имя</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-key="contact.form.email">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-key="contact.form.phone">Телефон</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-key="contact.form.message">Сообщение</label>
+                            <textarea class="form-control" id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-key="contact.form.submit">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-key="footer.about.title">Свежий Рынок</h3>
+                    <p data-key="footer.about.description">Качество и свежесть — наш главный принцип. Мы заботимся о том, что попадает на ваш стол.</p>
+                    <div class="social-links" style="margin-top: 15px;">
+                        <a href="#" style="color: white; margin-right: 12px;"><i class="fab fa-telegram"></i></a>
+                        <a href="#" style="color: white; margin-right: 12px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-key="footer.contacts.title">Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span class="footer-address" id="footer-address">Ташкент, улица еда 15</span></li>
+                        <li><i class="fas fa-phone"></i> <span class="footer-phone" id="footer-phone">+998 93 621 67 17</span></li>
+                        <li><i class="fas fa-envelope"></i> <span class="footer-email" id="footer-email">info@freshmarket.com</span></li>
+                        <li><i class="fas fa-clock"></i> <span class="footer-hours" id="footer-hours">Пн-Вс: 8:00-22:00</span></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-key="footer.links.title">Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#home" data-key="nav.home">Главная</a></li>
+                        <li><a href="#products" data-key="nav.products">Продукты</a></li>
+                        <li><a href="#categories" data-key="nav.categories">Категории</a></li>
+                        <li><a href="#about" data-key="nav.about">О нас</a></li>
+                        <li><a href="#contact" data-key="nav.contacts">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-key="footer.copyright">© 2026 «Свежий Рынок». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 data-key="cart.title">Ваша корзина</h2>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-total">
+                <span data-key="cart.total">Итого:</span>
+                <span class="cart-total-price" id="cart-total">0 сум</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn" id="clear-cart" data-key="cart.clear">Очистить</button>
+                <button class="btn btn-primary" id="checkout" data-key="cart.checkout">Оформить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2><i class="fas fa-truck"></i> Оформление заказа</h2>
+                <button class="close-checkout" id="close-checkout">&times;</button>
+            </div>
+            <div class="checkout-body">
+                <div style="background: #e8f5e9; padding: 12px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                    <div style="font-size: 0.85rem; color: #666;">НОМЕР ЗАКАЗА</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);" id="order-number-display">FR-20250220-1234</div>
+                </div>
+                
+                <form id="checkoutForm">
+                    <div style="display: none;">
+                        <input type="text" id="website" name="website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-name">Ваше имя *</label>
+                        <input type="text" class="form-control" id="customer-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-phone">Телефон *</label>
+                        <input type="tel" class="form-control" id="customer-phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-email">Email</label>
+                        <input type="email" class="form-control" id="customer-email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-address">Адрес доставки *</label>
+                        <textarea class="form-control" id="customer-address" rows="2" required></textarea>
+                    </div>
+                    
+                    <div class="map-container" id="map-container">
+                        <iframe
+                            id="google-map"
+                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Ташкент&language=ru"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    
+                    <button type="button" class="location-btn" id="get-location">
+                        <i class="fas fa-map-marker-alt"></i> Определить мое местоположение
+                    </button>
+                    
+                    <div class="form-group">
+                        <label>Способ оплаты *</label>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <label style="flex: 1; display: flex; align-items: center; gap: 5px; padding: 10px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer;">
+                                <input type="radio" name="payment" value="cash" checked>
+                                <i class="fas fa-money-bill-wave" style="color: #28a745;"></i>
+                                <span>Наличные</span>
+                            </label>
+                            <label style="flex: 1; display: flex; align-items: center; gap: 5px; padding: 10px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer;">
+                                <input type="radio" name="payment" value="card">
+                                <i class="fas fa-credit-card" style="color: #007bff;"></i>
+                                <span>Карта</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customer-comment">Комментарий</label>
+                        <textarea class="form-control" id="customer-comment" rows="2"></textarea>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 15px 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                            <span>Итого:</span>
+                            <span style="color: var(--primary-color);" id="checkout-total">0 сум</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn" id="cancel-checkout" style="flex: 1;">Отмена</button>
+                        <button type="submit" class="btn btn-primary" style="flex: 2;">Подтвердить заказ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============== НАСТРОЙКИ ==============
+        const TELEGRAM_BOT_TOKEN = '8596428746:AAF5eM1d9NyitdkX3Zt6ttKhVYieddflXis';
+        const TELEGRAM_CHAT_ID = '5721332384';
+
+        // ============== ПЕРЕВОДЫ ==============
+        const translations = {
+            ru: {
+                "nav.home": "Главная", "nav.products": "Продукты", "nav.categories": "Категории",
+                "nav.about": "О нас", "nav.contacts": "Контакты",
+                "hero.title": "Свежие продукты с доставкой на дом",
+                "hero.description": "Мы предлагаем широкий ассортимент свежих овощей, фруктов, мяса, молочных продуктов и других товаров ежедневного спроса по доступным ценам.",
+                "hero.button": "Перейти к покупкам",
+                "features.freshness.title": "Свежесть гарантирована",
+                "features.freshness.description": "Все продукты проходят строгий контроль качества",
+                "features.delivery.title": "Быстрая доставка",
+                "features.delivery.description": "Доставляем заказы в течение 2-х часов",
+                "features.prices.title": "Выгодные цены",
+                "features.prices.description": "Регулярные акции и скидки для постоянных клиентов",
+                "features.quality.title": "Качество",
+                "features.quality.description": "Работаем только с проверенными поставщиками",
+                "categories.title": "Категории товаров",
+                "products.title": "Наши продукты",
+                "products.add_to_cart": "В корзину",
+                "about.title": "О нашем магазине",
+                "about.text1": "«Свежий Рынок» — это не просто магазин, это целая философия здорового питания и качества. Мы работаем с 2015 года и за это время стали любимым местом для покупок тысяч семей.",
+                "about.text2": "Наши принципы: только свежие продукты, никакой химии и ГМО. Мы лично отбираем поставщиков и каждое утро проверяем качество товаров, которые попадают на прилавки.",
+                "about.text3": "В нашем ассортименте более 1000 наименований: от фермерских овощей до экзотических фруктов, от мраморной говядины до свежей рыбы, от домашней молочки до натуральной косметики.",
+                "about.text4": "Мы гордимся своей службой доставки — курьеры привезут заказ за 60 минут в специальных термосумках, чтобы продукты оставались свежими. А для постоянных клиентов у нас действует накопительная система скидок до 15%.",
+                "about.text5": "«Свежий Рынок» — это больше чем магазин. Это сообщество людей, которые ценят качество, заботятся о здоровье и любят вкусно поесть. Присоединяйтесь к нам!",
+                "about.button": "Связаться с нами",
+                "contact.title": "Связаться с нами",
+                "contact.subtitle": "Наши контакты",
+                "contact.form.title": "Отправить сообщение",
+                "contact.form.name": "Ваше имя",
+                "contact.form.email": "Email",
+                "contact.form.phone": "Телефон",
+                "contact.form.message": "Сообщение",
+                "contact.form.submit": "Отправить",
+                "footer.about.title": "Свежий Рынок",
+                "footer.about.description": "Качество и свежесть — наш главный принцип. Мы заботимся о том, что попадает на ваш стол.",
+                "footer.contacts.title": "Контакты",
+                "footer.links.title": "Быстрые ссылки",
+                "footer.copyright": "© 2026 «Свежий Рынок». Все права защищены.",
+                "cart.title": "Ваша корзина", "cart.total": "Итого:", "cart.clear": "Очистить",
+                "cart.checkout": "Оформить", "cart.empty": "Корзина пуста"
+            },
+            uz: {
+                "nav.home": "Bosh sahifa", "nav.products": "Mahsulotlar", "nav.categories": "Kategoriyalar",
+                "nav.about": "Biz haqimizda", "nav.contacts": "Aloqa",
+                "hero.title": "Uyga yetkazib berish bilan yangi mahsulotlar",
+                "hero.description": "Biz yangi sabzavotlar, mevalar, go'sht, sut mahsulotlari va boshqa kundalik mahsulotlarning keng assortimentini arzon narxlarda taklif etamiz.",
+                "hero.button": "Xarid qilish",
+                "features.freshness.title": "Yangilik kafolati",
+                "features.freshness.description": "Barcha mahsulotlar qattiq sifat nazoratidan o'tadi",
+                "features.delivery.title": "Tez yetkazib berish",
+                "features.delivery.description": "Buyurtmalarni 2 soat ichida yetkazamiz",
+                "features.prices.title": "Qulay narxlar",
+                "features.prices.description": "Doimiy mijozlar uchun chegirmalar",
+                "features.quality.title": "Sifat",
+                "features.quality.description": "Ishonchli yetkazib beruvchilar bilan ishlaymiz",
+                "categories.title": "Mahsulot kategoriyalari",
+                "products.title": "Bizning mahsulotlar",
+                "products.add_to_cart": "Savatchaga",
+                "about.title": "Do'konimiz haqida",
+                "about.text1": "«Yangi Bozor» — bu shunchaki do'kon emas, bu sog'lom ovqatlanish va sifat falsafasi. Biz 2015 yildan beri ishlaymiz va shu vaqt ichida minglab oilalarning sevimli xarid joyiga aylandik.",
+                "about.text2": "Bizning tamoyillarimiz: faqat yangi mahsulotlar, kimyoviy moddalar va GMO yo'q. Biz yetkazib beruvchilarni shaxsan tanlaymiz va har kuni ertalab mahsulot sifatini tekshiramiz.",
+                "about.text3": "Assortimentimizda 1000 dan ortiq nomlar bor: fermer sabzavotlaridan tortib ekzotik mevalargacha, marmar mol go'shtidan toza baliqgacha, uy sut mahsulotlaridan tabiiy kosmetikagacha.",
+                "about.text4": "Biz yetkazib berish xizmatimizdan faxrlanamiz — kuryerlar buyurtmani 60 daqiqa ichida maxsus termal sumkalarda olib kelishadi. Doimiy mijozlar uchun 15% gacha chegirma tizimi mavjud.",
+                "about.text5": "«Yangi Bozor» — bu do'kondan ko'proq. Bu sifatni qadrlaydigan, sog'lig'iga g'amxo'rlik qiladigan va mazali taomlarni yaxshi ko'radigan odamlar jamoasi. Bizga qo'shiling!",
+                "about.button": "Biz bilan bog'lanish",
+                "contact.title": "Biz bilan bog'lanish",
+                "contact.subtitle": "Bizning kontaktlar",
+                "contact.form.title": "Xabar yuborish",
+                "contact.form.name": "Ismingiz",
+                "contact.form.email": "Email",
+                "contact.form.phone": "Telefon",
+                "contact.form.message": "Xabar",
+                "contact.form.submit": "Yuborish",
+                "footer.about.title": "Yangi Bozor",
+                "footer.about.description": "Sifat va yangilik — bizning asosiy tamoyilimiz.",
+                "footer.contacts.title": "Kontaktlar",
+                "footer.links.title": "Tezkor havolalar",
+                "footer.copyright": "© 2026 «Yangi Bozor». Barcha huquqlar himoyalangan.",
+                "cart.title": "Savatingiz", "cart.total": "Jami:", "cart.clear": "Tozalash",
+                "cart.checkout": "Rasmiylashtirish", "cart.empty": "Savatingiz bo'sh"
+            },
+            en: {
+                "nav.home": "Home", "nav.products": "Products", "nav.categories": "Categories",
+                "nav.about": "About Us", "nav.contacts": "Contacts",
+                "hero.title": "Fresh products with home delivery",
+                "hero.description": "We offer a wide range of fresh vegetables, fruits, meat, dairy products and other everyday products at affordable prices.",
+                "hero.button": "Start Shopping",
+                "features.freshness.title": "Freshness guaranteed",
+                "features.freshness.description": "All products undergo strict quality control",
+                "features.delivery.title": "Fast delivery",
+                "features.delivery.description": "We deliver orders within 2 hours",
+                "features.prices.title": "Best prices",
+                "features.prices.description": "Regular promotions and discounts",
+                "features.quality.title": "Quality",
+                "features.quality.description": "We work only with trusted suppliers",
+                "categories.title": "Categories",
+                "products.title": "Our Products",
+                "products.add_to_cart": "Add to cart",
+                "about.title": "About our store",
+                "about.text1": "«Fresh Market» is not just a store, it's a philosophy of healthy eating and quality. We have been operating since 2015 and have become a favorite shopping destination for thousands of families.",
+                "about.text2": "Our principles: only fresh products, no chemicals or GMOs. We personally select suppliers and check the quality of products every morning.",
+                "about.text3": "Our assortment includes more than 1000 items: from farm vegetables to exotic fruits, from marbled beef to fresh fish, from homemade dairy to natural cosmetics.",
+                "about.text4": "We are proud of our delivery service — couriers will bring your order within 60 minutes in special thermal bags. Regular customers get up to 15% discount.",
+                "about.text5": "«Fresh Market» is more than a store. It's a community of people who value quality, care about health and love good food. Join us!",
+                "about.button": "Contact us",
+                "contact.title": "Contact us",
+                "contact.subtitle": "Our contacts",
+                "contact.form.title": "Send message",
+                "contact.form.name": "Your name",
+                "contact.form.email": "Email",
+                "contact.form.phone": "Phone",
+                "contact.form.message": "Message",
+                "contact.form.submit": "Send",
+                "footer.about.title": "Fresh Market",
+                "footer.about.description": "Quality and freshness are our main principles.",
+                "footer.contacts.title": "Contacts",
+                "footer.links.title": "Quick links",
+                "footer.copyright": "© 2026 «Fresh Market». All rights reserved.",
+                "cart.title": "Your cart", "cart.total": "Total:", "cart.clear": "Clear",
+                "cart.checkout": "Checkout", "cart.empty": "Your cart is empty"
+            }
+        };
+
+        // ============== ПРОДУКТЫ ==============
+        let products = [
+            { id: 1, name: {ru: "Яблоки Голден", uz: "Golden olmalar", en: "Golden Apples"}, price: 12000, category: "fruits", unit: "kg", image: "https://cooking-img.nv.ua/cooking/ingredient/602/u6SyEbJPtA.webp?q=85&w=778", description: "Сочные сладкие яблоки" },
+            { id: 2, name: {ru: "Помидоры Черри", uz: "Cherri pomidorlar", en: "Cherry tomatoes"}, price: 20000, category: "fruits", unit: "kg", image: "https://images.immediate.co.uk/production/volatile/sites/10/2018/02/138d469d-4399-4a4d-b3f5-a6d40d1139d1-122e378.jpg", description: "Сладкие помидоры черри" },
+            { id: 3, name: {ru: "Бананы", uz: "Bananlar", en: "Bananas"}, price: 9000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Спелые бананы" },
+            { id: 4, name: {ru: "Картофель", uz: "Kartoshka", en: "Potatoes"}, price: 5000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Свежий картофель" },
+            { id: 5, name: {ru: "Апельсины", uz: "Apelsinlar", en: "Oranges"}, price: 15000, category: "fruits", unit: "kg", image: "https://images.unsplash.com/photo-1547514701-42782101795e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Сочные апельсины" },
+            { id: 6, name: {ru: "Куриное филе", uz: "Tovuq file", en: "Chicken fillet"}, price: 35000, category: "meat", unit: "kg", image: "https://familystylefood.com/wp-content/uploads/2023/02/Baked-Lemon-Chicken-Breasts.jpg", description: "Нежное куриное филе" },
+            { id: 7, name: {ru: "Говядина вырезка", uz: "Mol go'shti file", en: "Beef tenderloin"}, price: 65000, category: "meat", unit: "kg", image: "https://images.gastronom.ru/3Wy9rWQ0YCJBK8iNrVoHBitWJvnkQLkJkFm-RDcwItk/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzL2YyZWRkY2IzLWNlZjMtNDA0Ny1iZWFmLTVjNWYzNTY0ZDkyMi5qcGc.webp", description: "Нежная говяжья вырезка" },
+            { id: 8, name: {ru: "Говяжья корейка", uz: "Mol koreykasi", en: "Beef loin"}, price: 48000, category: "meat", unit: "kg", image: "https://нашаглубинка.рф/upload/resize_cache/iblock/0ea/500_0_2e32f7e24f2e32129edd99b1238082376/0eadf76658ec5c3e403ba91570421b15.jpg", description: "Нежная говяжья корейка" },
+            { id: 9, name: {ru: "Индейка грудка", uz: "Kurka ko'krak", en: "Turkey breast"}, price: 52000, category: "meat", unit: "kg", image: "https://www.indilight.ru/upload/resize_cache/iblock/853/568_679_2/8530bcde79f579aa349e2c34a28baa40.jpg", description: "Диетическое филе индейки" },
+            { id: 10, name: {ru: "Молоко 3.2%", uz: "Sut 3.2%", en: "Milk 3.2%"}, price: 8500, category: "dairy", unit: "kg", image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Свежее молоко" },
+            { id: 11, name: {ru: "Сыр Гауда", uz: "Gouda pishloq", en: "Gouda cheese"}, price: 45000, category: "dairy", unit: "kg", image: "https://images.unsplash.com/photo-1552767059-ce182ead6c1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Нежный сыр Гауда" },
+            { id: 12, name: {ru: "Сметана 20%", uz: "Qaymoq 20%", en: "Sour cream 20%"}, price: 12000, category: "dairy", unit: "kg", image: "https://www.zakvaski.com/img/articles/smetana/smetana-kak-delat-polza-1.jpg", description: "Густая сметана" },
+            { id: 13, name: {ru: "Лосось свежий", uz: "Yangi losos", en: "Fresh salmon"}, price: 90000, category: "fish", unit: "kg", image: "https://diabetoved.ru/upload/resize_cache/iblock/342/940_387_1/3422cbce45d688c644e0cbdd12ac4003.jpg", description: "Свежий лосось" },
+            { id: 14, name: {ru: "Креветки", uz: "Krevetkalar", en: "Prawns"}, price: 120000, category: "fish", unit: "kg", image: "https://avatars.mds.yandex.net/get-vertis-journal/4080458/da307ff5-deaa-4c03-9211-806c9b2a7aba.jpg/1600x1600", description: "Королевские креветки" },
+            { id: 15, name: {ru: "Хлеб белый", uz: "Oq non", en: "White bread"}, price: 6000, category: "bakery", unit: "pc", image: "https://sedelice.ru/uploads/blog/136/original.jpg?_=8305959", description: "Свежий белый хлеб" },
+            { id: 16, name: {ru: "Булочки с маком", uz: "Kunjutli bulochka", en: "Poppy buns"}, price: 4000, category: "bakery", unit: "pc", image: "https://img.iamcook.ru/2020/upl/recipes/cat/u-10e533e1e5972b49bd46a4762347f476.jpg", description: "Свежие булочки" },
+            { id: 17, name: {ru: "Зубная паста", uz: "Tish pastasi", en: "Toothpaste"}, price: 20000, category: "hygiene", unit: "pc", image: "https://davids-usa.com/cdn/shop/files/applying-davids-sensitive-toothpaste-to-bamboo-toothbrush.webp?v=1756897174&width=980", description: "Защита от кариеса" },
+            { id: 18, name: {ru: "Шампунь", uz: "Shampun", en: "Shampoo"}, price: 35000, category: "hygiene", unit: "pc", image: "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Укрепление волос" },
+            { id: 19, name: {ru: "Мыло", uz: "Sovun", en: "Soap"}, price: 8000, category: "hygiene", unit: "pc", image: "https://article.images.consumerreports.org/image/upload/t_article_tout/v1754507326/prod/content/dam/CRO-Images-2025/Rapid%20Response/CR-RR-InlineHero-Bar-Soaps-0825", description: "Туалетное мыло" },
+            { id: 20, name: {ru: "Сок яблочный", uz: "Olma sharbati", en: "Apple juice"}, price: 15000, category: "drinks", unit: "pc", image: "https://cookingchew.com/wp-content/uploads/2023/03/Recipes-Using-Apple-Juice-CO2926-FE-min.jpg", description: "Натуральный сок" },
+            { id: 21, name: {ru: "Минеральная вода", uz: "Mineral suv", en: "Mineral water"}, price: 7000, category: "drinks", unit: "pc", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8gPTxpkBn-05ja0K6cFQ8n-z1cUqN18asA&s", description: "Чистая вода" },
+            { id: 22, name: {ru: "Шоколад", uz: "Shokolad", en: "Chocolate"}, price: 18000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Молочный шоколад" },
+            { id: 23, name: {ru: "Печенье", uz: "Pechenye", en: "Cookies"}, price: 12000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Овсяное печенье" },
+            { id: 24, name: {ru: "Чипсы", uz: "Chips", en: "Chips"}, price: 9000, category: "snacks", unit: "pc", image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80", description: "Картофельные чипсы" }
+        ];
+
+        let categories = [
+            { id: 1, name: {ru: "Фрукты и овощи", uz: "Meva va sabzavotlar", en: "Fruits"}, key: "fruits" },
+            { id: 2, name: {ru: "Мясо и птица", uz: "Go'sht va parranda", en: "Meat"}, key: "meat" },
+            { id: 3, name: {ru: "Молочные продукты", uz: "Sut mahsulotlari", en: "Dairy"}, key: "dairy" },
+            { id: 4, name: {ru: "Рыба", uz: "Baliq", en: "Fish"}, key: "fish" },
+            { id: 5, name: {ru: "Хлеб", uz: "Non", en: "Bakery"}, key: "bakery" },
+            { id: 6, name: {ru: "Гигиена", uz: "Gigiyena", en: "Hygiene"}, key: "hygiene" },
+            { id: 7, name: {ru: "Напитки", uz: "Ichimliklar", en: "Drinks"}, key: "drinks" },
+            { id: 8, name: {ru: "Снеки", uz: "Snacklar", en: "Snacks"}, key: "snacks" }
+        ];
+
+        let cart = [];
+        let orders = [];
+        let contactMessages = [];
+        let currentLanguage = 'ru';
+        const currencySymbol = 'сум';
+
+        // ============== ФУНКЦИИ ==============
+        function formatPrice(price) {
+            return price.toLocaleString() + ' ' + currencySymbol;
+        }
+
+        function generateOrderNumber() {
+            const now = new Date();
+            return `FR-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`;
+        }
+
+        async function sendTelegramNotification(order) {
+            try {
+                const paymentEmoji = order.payment === 'cash' ? '💵' : '💳';
+                const paymentText = order.payment === 'cash' ? 'Наличные' : 'Карта';
+                
+                const itemsList = order.items.map(item => {
+                    const itemName = item.name.ru;
+                    if (item.unit === 'kg') {
+                        return `• ${itemName} - ${item.quantity} × ${item.weight.toFixed(3)} кг = ${formatPrice(item.price * item.quantity * item.weight)}`;
+                    } else {
+                        return `• ${itemName} - ${item.quantity} шт = ${formatPrice(item.price * item.quantity)}`;
+                    }
+                }).join('\n');
+                
+                const message = `🛒 *НОВЫЙ ЗАКАЗ* ${order.orderNumber}
+
+👤 *Клиент:* ${order.customer.name}
+📞 *Телефон:* ${order.customer.phone}
+📍 *Адрес:* ${order.customer.address}
+💳 *Оплата:* ${paymentEmoji} ${paymentText}
+💬 *Комментарий:* ${order.customer.comment || 'нет'}
+
+📦 *Товары:*
+${itemsList}
+
+💰 *Сумма:* ${formatPrice(order.total)}`;
+                
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (error) {
+                console.error('Telegram error:', error);
+            }
+        }
+
+        async function sendContactToTelegram(contactData) {
+            try {
+                const message = `📧 *НОВОЕ СООБЩЕНИЕ*
+
+👤 *Имя:* ${contactData.name}
+📞 *Телефон:* ${contactData.phone || 'не указан'}
+📧 *Email:* ${contactData.email}
+
+💬 *Сообщение:*
+${contactData.message}
+
+📅 *Дата:* ${new Date().toLocaleString()}`;
+                
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+            } catch (error) {
+                console.error('Telegram error:', error);
+            }
+        }
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                document.getElementById('location-hint').textContent = 'Определяем местоположение...';
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        const mapFrame = document.getElementById('google-map');
+                        mapFrame.src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=${lat},${lng}&language=ru`;
+                        
+                        fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&language=ru`)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.results && data.results[0]) {
+                                    document.getElementById('customer-address').value = data.results[0].formatted_address;
+                                    document.getElementById('location-hint').textContent = 'Адрес определен!';
+                                }
+                            });
+                    },
+                    (error) => {
+                        document.getElementById('location-hint').textContent = 'Не удалось определить местоположение';
+                    }
+                );
+            }
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelector('.current-language').textContent = 
+                lang === 'ru' ? 'Русский' : lang === 'uz' ? 'O\'zbekcha' : 'English';
+            
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            document.querySelectorAll('.language-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.lang === lang);
+            });
+            
+            updateCategories();
+            renderProducts(document.querySelector('.tab-btn.active').dataset.category);
+        }
+
+        function updateCategories() {
+            const container = document.getElementById('categories-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                const imgUrl = {
+                    fruits: 'https://mendipvale.nhs.uk/media/2svpgdj0/untitled-design-8.png?rmode=max&width=698&height=392',
+                    meat: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400',
+                    dairy: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ42BCAO3ztO6PMTzOyB0eqbmtjlwQdYWaGg&s',
+                    fish: 'https://efspb.ru/upload/iblock/405/sdoi9sv1ze6m33bb2dbzujxonq8af15s.webp',
+                    bakery: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSehbIS2dHz8WsL64lWMycejRwEO8QsKHbo-g&s',
+                    hygiene: 'https://lviv-online.com/ua/wp-content/uploads/2021/10/hihijena-ditei.jpg',
+                    drinks: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmkjudI06fMSTnOmzgge4QLX_ai-a52mNcew&s',
+                    snacks: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400'
+                }[cat.key];
+                
+                const div = document.createElement('div');
+                div.className = 'category-card';
+                div.innerHTML = `
+                    <div class="category-img" style="background-image: url('${imgUrl}')"></div>
+                    <h3>${cat.name[currentLanguage]}</h3>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.id = product.id;
+            
+            const actionHtml = product.unit === 'kg' ? `
+                <div class="weight-selector">
+                    <div class="weight-input">
+                        <input type="number" class="weight-value" data-id="${product.id}" value="1" min="0.1" max="10" step="0.1">
+                        <span>кг</span>
+                    </div>
+                    <div class="weight-presets">
+                        <span class="weight-preset" data-id="${product.id}" data-weight="0.5">0.5</span>
+                        <span class="weight-preset" data-id="${product.id}" data-weight="1">1</span>
+                        <span class="weight-preset" data-id="${product.id}" data-weight="2">2</span>
+                    </div>
+                </div>
+            ` : '<div class="piece-selector">1 шт</div>';
+            
+            card.innerHTML = `
+                <div class="product-img" style="background-image: url('${product.image}')"></div>
+                <div class="product-info">
+                    <h3>${product.name[currentLanguage]}</h3>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">${formatPrice(product.price)}/${product.unit === 'kg' ? 'кг' : 'шт'}</div>
+                    <div class="product-actions">
+                        ${actionHtml}
+                        <button class="add-to-cart" data-id="${product.id}">${translations[currentLanguage]['products.add_to_cart']}</button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderProducts(category = 'all') {
+            const container = document.getElementById('products-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            filtered.forEach(p => container.appendChild(createProductCard(p)));
+        }
+
+        function updateCart() {
+            const count = cart.reduce((s, i) => s + i.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+            
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align: center; padding: 20px;">${translations[currentLanguage]['cart.empty']}</p>`;
+                if (totalEl) totalEl.innerHTML = '0 сум';
+                document.getElementById('checkout-total').innerHTML = '0 сум';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.unit === 'kg' ? item.price * item.quantity * item.weight : item.price * item.quantity;
+                total += itemTotal;
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.dataset.id = item.id;
+                
+                const weightControl = item.unit === 'kg' 
+                    ? `<div style="display: flex; align-items: center;">
+                         <input type="number" class="cart-weight" data-id="${item.id}" 
+                                value="${item.weight}" min="0.1" max="10" step="0.1" 
+                                style="width: 50px; padding: 4px; border: 1px solid #ddd; border-radius: 5px;">
+                         <span style="margin-left: 3px;">кг</span>
+                       </div>`
+                    : '';
+                
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 10px; flex: 2; min-width: 200px;">
+                            <img src="${item.image}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 3px;">${item.name[currentLanguage]}</h4>
+                                <small>${formatPrice(item.price)}/${item.unit}</small>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            ${weightControl}
+                            
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <button class="cart-decrease" data-id="${item.id}" style="width: 25px; height: 25px; border: none; background: var(--gray-color); border-radius: 50%; cursor: pointer; font-weight: bold;">-</button>
+                                <span class="cart-quantity" data-id="${item.id}" style="font-weight: bold; min-width: 25px; text-align: center;">${item.quantity}</span>
+                                <button class="cart-increase" data-id="${item.id}" style="width: 25px; height: 25px; border: none; background: var(--gray-color); border-radius: 50%; cursor: pointer; font-weight: bold;">+</button>
+                            </div>
+                            
+                            <strong style="font-size: 0.95rem; min-width: 80px; text-align: right;">${formatPrice(itemTotal)}</strong>
+                            
+                            <button class="remove-item" data-id="${item.id}" style="background: none; border: none; color: #ff5252; cursor: pointer; font-size: 1.1rem;">✕</button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(div);
+            });
+            
+            if (totalEl) totalEl.innerHTML = formatPrice(total);
+            document.getElementById('checkout-total').innerHTML = formatPrice(total);
+            
+            attachCartEvents();
+        }
+
+        function attachCartEvents() {
+            document.querySelectorAll('.cart-increase').forEach(btn => {
+                btn.removeEventListener('click', increaseHandler);
+                btn.addEventListener('click', increaseHandler);
+            });
+            
+            document.querySelectorAll('.cart-decrease').forEach(btn => {
+                btn.removeEventListener('click', decreaseHandler);
+                btn.addEventListener('click', decreaseHandler);
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.removeEventListener('click', removeHandler);
+                btn.addEventListener('click', removeHandler);
+            });
+            
+            document.querySelectorAll('.cart-weight').forEach(input => {
+                input.removeEventListener('change', weightChangeHandler);
+                input.addEventListener('change', weightChangeHandler);
+            });
+        }
+
+        function increaseHandler(e) {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity++;
+                updateCart();
+            }
+        }
+
+        function decreaseHandler(e) {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const index = cart.findIndex(i => i.id === id);
+            if (index !== -1) {
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity--;
+                } else {
+                    cart.splice(index, 1);
+                }
+                updateCart();
+            }
+        }
+
+        function removeHandler(e) {
+            const id = parseInt(e.currentTarget.dataset.id);
+            cart = cart.filter(i => i.id !== id);
+            updateCart();
+        }
+
+        function weightChangeHandler(e) {
+            const id = parseInt(e.currentTarget.dataset.id);
+            const weight = parseFloat(e.currentTarget.value);
+            const item = cart.find(i => i.id === id);
+            if (item && weight >= 0.1 && weight <= 10) {
+                item.weight = weight;
+                updateCart();
+            }
+        }
+
+        function addToCart(product, weight = 1) {
+            const existing = cart.find(i => i.id === product.id);
+            if (existing) {
+                existing.quantity++;
+                if (product.unit === 'kg') existing.weight = weight;
+            } else {
+                cart.push({ ...product, quantity: 1, weight });
+            }
+            updateCart();
+            
+            const icon = document.querySelector('.cart-icon');
+            icon.style.transform = 'scale(1.2)';
+            setTimeout(() => icon.style.transform = 'scale(1)', 200);
+        }
+
+        // ============== ОБРАБОТЧИКИ КЛИКОВ ==============
+        document.addEventListener('click', (e) => {
+            // Добавление в корзину
+            if (e.target.classList.contains('add-to-cart')) {
+                const id = parseInt(e.target.dataset.id);
+                const product = products.find(p => p.id === id);
+                if (!product) return;
+                
+                let weight = 1;
+                if (product.unit === 'kg') {
+                    const input = document.querySelector(`.weight-value[data-id="${id}"]`);
+                    weight = parseFloat(input?.value) || 1;
+                }
+                addToCart(product, weight);
+            }
+            
+            // Пресеты веса
+            if (e.target.classList.contains('weight-preset')) {
+                const id = parseInt(e.target.dataset.id);
+                const weight = parseFloat(e.target.dataset.weight);
+                const input = document.querySelector(`.weight-value[data-id="${id}"]`);
+                if (input) input.value = weight;
+            }
+        });
+
+        // ============== ИНИЦИАЛИЗАЦИЯ ==============
+        document.addEventListener('DOMContentLoaded', () => {
+            // Переключатель языка
+            document.getElementById('language-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('language-dropdown').classList.toggle('show');
+            });
+            
+            document.querySelectorAll('.language-option').forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchLanguage(opt.dataset.lang);
+                });
+            });
+            
+            window.addEventListener('click', () => {
+                document.getElementById('language-dropdown').classList.remove('show');
+            });
+            
+            // Инициализация
+            updateCategories();
+            renderProducts();
+            
+            // Табы товаров
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderProducts(btn.dataset.category);
+                });
+            });
+            
+            // Навигация по якорям
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = this.getAttribute('href');
+                    if (id === '#') return;
+                    const el = document.querySelector(id);
+                    if (el) {
+                        document.querySelectorAll('nav a, .mobile-nav a').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Мобильное меню
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const overlay = document.getElementById('mobile-nav-overlay');
+            const closeMenu = document.getElementById('close-menu');
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    mobileNav.classList.add('open');
+                    overlay.classList.add('active');
+                    document.body.classList.add('modal-open');
+                });
+            }
+            
+            if (closeMenu) {
+                closeMenu.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                });
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                });
+            }
+            
+            document.querySelectorAll('.mobile-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileNav.classList.remove('open');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('modal-open');
+                });
+            });
+            
+            // Модалка корзины
+            document.getElementById('cart-icon').addEventListener('click', () => {
+                document.getElementById('cart-modal').style.display = 'flex';
+                document.body.classList.add('modal-open');
+            });
+            
+            document.getElementById('close-cart').addEventListener('click', () => {
+                document.getElementById('cart-modal').style.display = 'none';
+                document.body.classList.remove('modal-open');
+            });
+            
+            document.getElementById('clear-cart').addEventListener('click', () => {
+                cart = [];
+                updateCart();
+            });
+            
+            // Модалка оформления
+            document.getElementById('checkout').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    alert(translations[currentLanguage]['cart.empty']);
+                    return;
+                }
+                document.getElementById('order-number-display').textContent = generateOrderNumber();
+                document.getElementById('checkout-modal').style.display = 'flex';
+                document.getElementById('cart-modal').style.display = 'none';
+                document.body.classList.add('modal-open');
+            });
+            
+            document.getElementById('close-checkout').addEventListener('click', () => {
+                document.getElementById('checkout-modal').style.display = 'none';
+                document.body.classList.remove('modal-open');
+            });
+            
+            document.getElementById('cancel-checkout').addEventListener('click', () => {
+                document.getElementById('checkout-modal').style.display = 'none';
+                document.body.classList.remove('modal-open');
+            });
+            
+            // Геолокация
+            document.getElementById('get-location').addEventListener('click', getLocation);
+            
+            // Отправка заказа
+            document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                if (cart.length === 0) {
+                    alert('Корзина пуста! Нельзя оформить пустой заказ');
+                    return;
+                }
+                
+                const order = {
+                    orderNumber: document.getElementById('order-number-display').textContent,
+                    customer: {
+                        name: document.getElementById('customer-name').value,
+                        phone: document.getElementById('customer-phone').value,
+                        email: document.getElementById('customer-email').value,
+                        address: document.getElementById('customer-address').value,
+                        comment: document.getElementById('customer-comment').value
+                    },
+                    payment: document.querySelector('input[name="payment"]:checked').value,
+                    items: cart.map(item => ({ ...item })),
+                    total: cart.reduce((sum, item) => sum + (item.unit === 'kg' ? item.price * item.quantity * item.weight : item.price * item.quantity), 0),
+                    date: new Date().toLocaleString(),
+                    status: 'new'
+                };
+                
+                orders.push(order);
+                await sendTelegramNotification(order);
+                
+                cart = [];
+                updateCart();
+                document.getElementById('checkout-modal').style.display = 'none';
+                document.getElementById('checkoutForm').reset();
+                document.body.classList.remove('modal-open');
+                alert(`Заказ ${order.orderNumber} оформлен! Уведомление отправлено в Telegram`);
+            });
+            
+            // Контактная форма
+            document.getElementById('contactForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const contactData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    message: document.getElementById('message').value
+                };
+                
+                await sendContactToTelegram(contactData);
+                
+                const msg = {
+                    id: contactMessages.length + 1,
+                    ...contactData,
+                    date: new Date().toLocaleString()
+                };
+                contactMessages.push(msg);
+                
+                const msgDiv = document.getElementById('contact-message');
+                msgDiv.style.display = 'block';
+                msgDiv.style.background = '#d4edda';
+                msgDiv.style.color = '#155724';
+                msgDiv.style.padding = '12px';
+                msgDiv.style.borderRadius = '5px';
+                msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> Спасибо! Сообщение отправлено';
+                
+                document.getElementById('contactForm').reset();
+                setTimeout(() => msgDiv.style.display = 'none', 3000);
+            });
+            
+            // Закрытие модалок по клику на фон
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('cart-modal')) {
+                    document.getElementById('cart-modal').style.display = 'none';
+                    document.body.classList.remove('modal-open');
+                }
+                if (e.target.classList.contains('checkout-modal')) {
+                    document.getElementById('checkout-modal').style.display = 'none';
+                    document.body.classList.remove('modal-open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
